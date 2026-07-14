@@ -242,6 +242,7 @@ class TPUModelRunner(GPUModelRunner):
         with _torch_tpu_wrapper():
             super().__init__(vllm_config, device)
         self.sequence_layout_planner = sequence_layout_planner
+        self.pin_memory = False
         _validate_libtpu_version()
 
         # Parent already set: vllm_config, *_config, device, pin_memory, dtype,
